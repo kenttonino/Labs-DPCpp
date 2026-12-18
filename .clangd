@@ -1,5 +1,5 @@
 CompileFlags:
   Add:
-    - "-I/opt/intel/oneapi/compiler/2026.2/include"
+    - "-I/opt/intel/oneapi/compiler/2026.3/include"
     - "-I/home/kenttonino/Documents/projects/HeteroSYCL/src_daxpy/daxpy"
     - "--std=c++17"

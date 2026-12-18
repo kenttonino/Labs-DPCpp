@@ -4,7 +4,7 @@
 #include <vector>
 
 namespace JSON {
-  void write(std::vector<double> &x, std::vector<double> &y, int n);
+  void write(std::vector<float> &x, std::vector<float> &y, int n);
 }
 
 #endif
