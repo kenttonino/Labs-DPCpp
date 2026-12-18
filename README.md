@@ -86,6 +86,18 @@ ONEAPI_DEVICE_SELECTOR="*:cpu"
 
 
 
+## Note
+
+> - In initializing a floating point variable, some low-end or mid-end GPU can only handle FP32.
+>   - So you need to always use __float__ type in declaring variable.
+>   - However, if you have a powerful GPU, then __double__ type is fine, but make sure to check the official documentation.
+
+<br />
+<br />
+<br />
+
+
+
 ## Learning Resources
 
 > - https://link.springer.com/book/10.1007/978-1-4842-5574-2
