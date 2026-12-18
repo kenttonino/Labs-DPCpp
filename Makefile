@@ -30,7 +30,7 @@ build-calculus:
 	${CXX} ${WARNINGS} ${HEADERS_CALCULUS} ./src_calculus/main.cpp ${SOURCE_FILES_CALCULUS} -o ./build/src_calculus
 run-calculus: build-calculus
 	clear
-	./build/src_calculus --example=${example}
+	ONEAPI_DEVICE_SELECTOR="*:gpu" ./build/src_calculus --example=${example}
 
 # ------------------------------ #
 #																 #

@@ -1,14 +1,15 @@
 #include <sycl/sycl.hpp>
 #include "../plotter/plotter.hpp"
 #include "../json/json.hpp"
+#include "sycl/device_selector.hpp"
 
 #define X_COUNT 10
 #define CONSTANT 1.0
 
 void example_1() {
   // Array stored in main memory.
-  std::vector<double> x_host(X_COUNT);
-  std::vector<double> y_host(X_COUNT);
+  std::vector<float> x_host(X_COUNT);
+  std::vector<float> y_host(X_COUNT);
 
   // Fils the x_host array with range values of X_COUNT.
   for (int i = 0; i < X_COUNT; i++) {
@@ -16,15 +17,16 @@ void example_1() {
   }
 
   // Instantiate a queue to the SYCL device.
-  sycl::queue q;
+  sycl::queue q(sycl::gpu_selector_v);
 
-  printf("Device: %s\n", q.get_device().get_info<sycl::info::device::name>().c_str());
+  std::string device = q.get_device().get_info<sycl::info::device::name>();
+  std::cout << "Device: " << device;
 
   // Block for SYCL device kernel code execution.
   {
     // SYCL buffers that manages memory between the host (CPU RAM) and device (GPU VRAM).
-    sycl::buffer<double, 1> x_buf(x_host.data(), sycl::range<1>(X_COUNT));
-    sycl::buffer<double, 1> y_buf(y_host.data(), sycl::range<1>(X_COUNT));
+    sycl::buffer<float, 1> x_buf(x_host.data(), sycl::range<1>(X_COUNT));
+    sycl::buffer<float, 1> y_buf(y_host.data(), sycl::range<1>(X_COUNT));
 
     q.submit([&](sycl::handler &h) {
       auto x_acc = x_buf.get_access<sycl::access::mode::read>(h);
